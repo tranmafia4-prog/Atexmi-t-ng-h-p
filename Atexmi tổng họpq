@@ -65,15 +65,15 @@ local function openHub()
     keyFrame:Destroy()
 
     local main = Instance.new("Frame")
-    main.Size = UDim2.new(0, 650, 0, 420)
-    main.Position = UDim2.new(0.5, -325, 0.5, -210)
+    main.Size = UDim2.new(0, 580, 0, 380)
+    main.Position = UDim2.new(0.5, -290, 0.5, -190)
     main.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
     main.Parent = screenGui
     Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
 
     -- Top Bar
     local topBar = Instance.new("Frame")
-    topBar.Size = UDim2.new(1,0,0,55)
+    topBar.Size = UDim2.new(1,0,0,50)
     topBar.BackgroundColor3 = Color3.fromRGB(25,25,35)
     topBar.Parent = main
     Instance.new("UICorner", topBar).CornerRadius = UDim.new(0,12)
@@ -88,10 +88,22 @@ local function openHub()
     title.Font = Enum.Font.GothamBold
     title.Parent = topBar
 
+    -- ==================== CREDIT ====================
+    local credit = Instance.new("TextLabel")
+    credit.Size = UDim2.new(1,0,0,20)
+    credit.Position = UDim2.new(0,0,1,-20)
+    credit.BackgroundTransparency = 1
+    credit.Text = "Người tạo AtexmiHub: hao | TikTok: @megavnfantastic | Discord: discord.gg/83TEbpGKC"
+    credit.TextColor3 = Color3.fromRGB(180, 180, 180)
+    credit.TextScaled = true
+    credit.Font = Enum.Font.Gotham
+    credit.TextTransparency = 0.3
+    credit.Parent = main
+
     -- Minimize & Close
     local minBtn = Instance.new("TextButton")
-    minBtn.Size = UDim2.new(0,40,0,40)
-    minBtn.Position = UDim2.new(1,-90,0,8)
+    minBtn.Size = UDim2.new(0,36,0,36)
+    minBtn.Position = UDim2.new(1,-82,0,7)
     minBtn.BackgroundColor3 = Color3.fromRGB(255,170,0)
     minBtn.Text = "−"
     minBtn.TextColor3 = Color3.new(1,1,1)
@@ -101,8 +113,8 @@ local function openHub()
     Instance.new("UICorner", minBtn).CornerRadius = UDim.new(0,8)
 
     local closeBtn = Instance.new("TextButton")
-    closeBtn.Size = UDim2.new(0,40,0,40)
-    closeBtn.Position = UDim2.new(1,-45,0,8)
+    closeBtn.Size = UDim2.new(0,36,0,36)
+    closeBtn.Position = UDim2.new(1,-40,0,7)
     closeBtn.BackgroundColor3 = Color3.fromRGB(235,60,60)
     closeBtn.Text = "✕"
     closeBtn.TextColor3 = Color3.new(1,1,1)
@@ -113,8 +125,8 @@ local function openHub()
 
     -- Toggle Button
     local toggleBtn = Instance.new("TextButton")
-    toggleBtn.Size = UDim2.new(0,50,0,50)
-    toggleBtn.Position = UDim2.new(0,20,0.5,-25)
+    toggleBtn.Size = UDim2.new(0,45,0,45)
+    toggleBtn.Position = UDim2.new(0,15,0.5,-22)
     toggleBtn.BackgroundColor3 = Color3.fromRGB(0,255,180)
     toggleBtn.Text = "ATX"
     toggleBtn.TextColor3 = Color3.new(1,1,1)
@@ -154,42 +166,44 @@ local function openHub()
 
     -- Content
     local scroll = Instance.new("ScrollingFrame")
-    scroll.Size = UDim2.new(1,-30,1,-80)
-    scroll.Position = UDim2.new(0,15,0,70)
+    scroll.Size = UDim2.new(1,-25,1,-100)  -- Điều chỉnh để nhường chỗ credit
+    scroll.Position = UDim2.new(0,12,0,62)
     scroll.BackgroundTransparency = 1
-    scroll.ScrollBarThickness = 6
+    scroll.ScrollBarThickness = 5
     scroll.Parent = main
 
     local layout = Instance.new("UIListLayout")
-    layout.Padding = UDim.new(0,10)
+    layout.Padding = UDim.new(0,6)
     layout.Parent = scroll
 
     local function addBtn(name, color, func)
         local b = Instance.new("TextButton")
-        b.Size = UDim2.new(1,-20,0,55)
+        b.Size = UDim2.new(1,-16,0,42)
         b.BackgroundColor3 = color
         b.Text = name
         b.TextColor3 = Color3.new(1,1,1)
         b.TextScaled = true
         b.Font = Enum.Font.GothamBold
         b.Parent = scroll
-        Instance.new("UICorner", b).CornerRadius = UDim.new(0,10)
+        Instance.new("UICorner", b).CornerRadius = UDim.new(0,8)
         
         b.MouseButton1Click:Connect(function()
             b.Text = "ĐANG TẢI..."
             pcall(func)
-            wait(2)
+            wait(1.5)
             b.Text = name
         end)
     end
 
-    -- Scripts
-    addBtn("🍌 Banana Hub", Color3.fromRGB(255,140,0), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/kimprobloxdz/Banana-Free/refs/heads/main/Protected_5609200582002947.lua.txt"))() end)
+    -- ==================== SCRIPTS ====================
     addBtn("🌌 Gravity Hub", Color3.fromRGB(80,160,255), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-GravityHub/BloxFruit/refs/heads/main/Main.lua"))() end)
-    addBtn("⚡ Vxeze Hub", Color3.fromRGB(160,60,255), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Dex-Bear/Vxezehub/refs/heads/main/VxezeHubMain"))() end)
-    addBtn("🌀 Xeter V3", Color3.fromRGB(0,110,255), function() getgenv().Version = "V3" getgenv().Team = "Marines" loadstring(game:HttpGet("https://raw.githubusercontent.com/TlDinhKhoi/Xeter/refs/heads/main/Main.lua"))() end)
+    addBtn("🍌 Banana Hub", Color3.fromRGB(255,140,0), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/longhihilonghihi-hub/BananaHub/refs/heads/main/CombackVersion"))() end)
+    addBtn("🟠 Ok Hub", Color3.fromRGB(255, 165, 0), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/fakekuri/Okhubhere/refs/heads/main/MainBloxFruit.lua"))() end)
+    addBtn("👑 Vua Hub", Color3.fromRGB(255, 215, 0), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/hihiUGI/ubiquitous-octo-fortnight/refs/heads/main/vudatdz.txt"))() end)
+    addBtn("✨ Zen Hub", Color3.fromRGB(0, 191, 255), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Itz-Npg/Roblox-Script/main/zenhubbf.lua", true))() end)
+    addBtn("👦 RealKid Hub", Color3.fromRGB(0, 255, 100), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua"))() end)
 
-    print("✅ ATEXMI HUB nhỏ gọn đã mở!")
+    print("✅ ATEXMI HUB (Thu gọn) đã mở!")
 end
 
 -- Key Logic
