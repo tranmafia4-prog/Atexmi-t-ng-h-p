@@ -1,5 +1,5 @@
 -- ATEXMI HUB - NHỎ GỌN + THU LẠI + DI CHUYỂN
--- Key: hao1367t (Đã xóa Aurora)
+-- Key: hao1367t
 
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
@@ -183,7 +183,7 @@ local function openHub()
         end)
     end
 
-    -- Scripts (không có Maru và Aurora)
+    -- Scripts
     addBtn("🍌 Banana Hub", Color3.fromRGB(255,140,0), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/kimprobloxdz/Banana-Free/refs/heads/main/Protected_5609200582002947.lua.txt"))() end)
     addBtn("🌌 Gravity Hub", Color3.fromRGB(80,160,255), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-GravityHub/BloxFruit/refs/heads/main/Main.lua"))() end)
     addBtn("⚡ Vxeze Hub", Color3.fromRGB(160,60,255), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Dex-Bear/Vxezehub/refs/heads/main/VxezeHubMain"))() end)
@@ -203,7 +203,7 @@ submit.MouseButton1Click:Connect(function()
 end)
 
 getk.MouseButton1Click:Connect(function()
-    setclipboard("https://linkvertise.com/YOUR_LINK_HERE") -- Thay link thật của bạn
+    setclipboard("https://direct-link.net/6273566/Se1ptDpWnJpI")
     game:GetService("StarterGui"):SetCore("SendNotification", {Title="ATEXMI", Text="✅ Đã copy Link Get Key!", Duration=5})
 end)
 
