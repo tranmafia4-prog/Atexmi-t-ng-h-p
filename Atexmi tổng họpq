@@ -166,7 +166,7 @@ local function openHub()
 
     -- Content
     local scroll = Instance.new("ScrollingFrame")
-    scroll.Size = UDim2.new(1,-25,1,-100)  -- Điều chỉnh để nhường chỗ credit
+    scroll.Size = UDim2.new(1,-25,1,-100)
     scroll.Position = UDim2.new(0,12,0,62)
     scroll.BackgroundTransparency = 1
     scroll.ScrollBarThickness = 5
@@ -202,6 +202,13 @@ local function openHub()
     addBtn("👑 Vua Hub", Color3.fromRGB(255, 215, 0), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/hihiUGI/ubiquitous-octo-fortnight/refs/heads/main/vudatdz.txt"))() end)
     addBtn("✨ Zen Hub", Color3.fromRGB(0, 191, 255), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Itz-Npg/Roblox-Script/main/zenhubbf.lua", true))() end)
     addBtn("👦 RealKid Hub", Color3.fromRGB(0, 255, 100), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua"))() end)
+    addBtn("🔴 Redz V3", Color3.fromRGB(220, 20, 60), function()
+        local Settings = {
+            JoinTeam = "Pirates",  -- Pirates hoặc Marines
+            Translator = true,     -- true/false
+        }
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/newredzv3/Scripts/refs/heads/main/main.luau"))(Settings)
+    end)
 
     print("✅ ATEXMI HUB (Thu gọn) đã mở!")
 end
